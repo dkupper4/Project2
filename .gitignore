@@ -1,0 +1,4 @@
+.claude/
+template-app/node_modules/
+template-app/.next/
+template-app/.env*.local
