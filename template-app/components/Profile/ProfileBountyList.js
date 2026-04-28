@@ -54,7 +54,7 @@ const ProfileBountyList = ({ bounties, submissions, wonBounties }) => {
               </RowLeft>
 
               <RowRight>
-                <RewardChip>{item.reward} ETH</RewardChip>
+                <RewardChip>{item.reward} tBNB</RewardChip>
                 <StatusChip $color={STATUS_COLORS[item.status] || '#a0a0a0'}>
                   {item.status?.replace('_', ' ')}
                 </StatusChip>

@@ -86,7 +86,7 @@ export default function BountiesPage() {
         form.reward,
         toTimestamp(form.deadline)
       )
-      notify('Bounty posted! ETH locked in contract.')
+      notify('Bounty posted! tBNB locked in contract.')
       await loadBounties()
     } catch (err) {
       if (err.code !== 4001) notify('Transaction failed: ' + (err.reason || err.message), 'error')
@@ -105,14 +105,14 @@ export default function BountiesPage() {
 
   const handleApprove = useCallback(async (bountyId, winnerAddress) => {
     await approveSubmission(bountyId, winnerAddress)
-    notify('Winner approved! ETH released to their wallet.')
+    notify('Winner approved! tBNB released to their wallet.')
     await loadBounties()
   }, [loadBounties, notify])
 
   const handleCancel = useCallback(async (bounty) => {
     try {
       await cancelBounty(bounty.id)
-      notify('Bounty cancelled. ETH refunded to your wallet.', 'info')
+      notify('Bounty cancelled. tBNB refunded to your wallet.', 'info')
       await loadBounties()
     } catch (err) {
       if (err.code !== 4001) notify('Transaction failed: ' + (err.reason || err.message), 'error')

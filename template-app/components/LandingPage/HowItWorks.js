@@ -8,7 +8,7 @@ const STEPS = [
     number: '01',
     icon: <FiPlusCircle size={22} />,
     title: 'Post a Bounty',
-    body: 'Describe your challenge, set the ETH reward, and lock it in the smart contract. Funds are held until a winner is approved.',
+    body: 'Describe your challenge, set the tBNB reward, and lock it in the smart contract. Funds are held until a winner is approved.',
   },
   {
     number: '02',
@@ -26,7 +26,7 @@ const STEPS = [
     number: '04',
     icon: <FiDollarSign size={22} />,
     title: 'Collect Rewards',
-    body: "ETH is transferred directly to the winner's wallet — no platform fees, no delays, no trusted third party.",
+    body: "tBNB is transferred directly to the winner's wallet — no platform fees, no delays, no trusted third party.",
   },
 ]
 

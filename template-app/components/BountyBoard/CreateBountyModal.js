@@ -33,7 +33,7 @@ const CreateBountyModal = ({ onClose, onSubmit }) => {
     if (!form.title.trim()) errs.title = 'Title is required'
     if (!form.description.trim()) errs.description = 'Description is required'
     if (!form.reward || isNaN(form.reward) || Number(form.reward) <= 0)
-      errs.reward = 'Enter a valid ETH amount'
+      errs.reward = 'Enter a valid tBNB amount'
     if (!form.deadline) errs.deadline = 'Deadline is required'
     return errs
   }
@@ -123,7 +123,7 @@ const CreateBountyModal = ({ onClose, onSubmit }) => {
 
           <FieldGrid>
             <Field>
-              <Label htmlFor="reward">Reward (ETH) *</Label>
+              <Label htmlFor="reward">Reward (tBNB) *</Label>
               <InputWithSuffix>
                 <Input
                   id="reward"
@@ -137,7 +137,7 @@ const CreateBountyModal = ({ onClose, onSubmit }) => {
                   $error={!!errors.reward}
                   style={{ paddingRight: '3.5rem' }}
                 />
-                <Suffix>ETH</Suffix>
+                <Suffix>tBNB</Suffix>
               </InputWithSuffix>
               {errors.reward && <FieldError><FiAlertCircle size={11} />{errors.reward}</FieldError>}
             </Field>
@@ -159,7 +159,7 @@ const CreateBountyModal = ({ onClose, onSubmit }) => {
           <ContractNote>
             <FiAlertCircle size={13} color="#f59e0b" />
             <span>
-              <strong>{form.reward || '0'} ETH</strong> will be locked in the smart contract upon submission.
+              <strong>{form.reward || '0'} tBNB</strong> will be locked in the smart contract upon submission.
               Funds are only released when you approve a winner.
             </span>
           </ContractNote>

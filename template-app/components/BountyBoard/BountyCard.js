@@ -61,7 +61,7 @@ const BountyCard = ({ bounty, onSubmitProof, onApprove, onCancel }) => {
       <CardBottom>
         <RewardAmount>
           <RewardValue>{bounty.reward}</RewardValue>
-          <RewardUnit>ETH</RewardUnit>
+          <RewardUnit>tBNB</RewardUnit>
         </RewardAmount>
 
         <ActionRow>

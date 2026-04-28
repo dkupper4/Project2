@@ -47,7 +47,7 @@ const SubmitProofModal = ({ bounty, onClose, onSubmit }) => {
         </ModalHeader>
 
         <RewardRow>
-          Reward: <RewardValue>{bounty.reward} ETH</RewardValue>
+          Reward: <RewardValue>{bounty.reward} tBNB</RewardValue>
         </RewardRow>
 
         <form onSubmit={handleSubmit}>

@@ -1,19 +1,35 @@
-// Hero section — main CTA with stats bar showing platform activity
-import React from 'react'
+// Hero section — main CTA with live stats pulled from the smart contract
+import React, { useState, useEffect } from 'react'
 import styled from 'styled-components'
 import Link from 'next/link'
 import { useStateContext } from '@/context/StateContext'
+import { getBounties } from '@/backend/contract'
 import { FiArrowRight, FiShield, FiTrendingUp, FiUsers } from 'react-icons/fi'
-
-const STATS = [
-  { label: 'Active Bounties', value: '142', icon: <FiTrendingUp /> },
-  { label: 'ETH Locked', value: '38.4', unit: 'ETH', icon: <FiShield /> },
-  { label: 'Players', value: '1,280+', icon: <FiUsers /> },
-  { label: 'Completed', value: '894', icon: <FiTrendingUp /> },
-]
 
 const Hero = () => {
   const { walletAddress, connectWallet } = useStateContext()
+  const [stats, setStats] = useState(null)
+
+  useEffect(() => {
+    getBounties()
+      .then((bounties) => {
+        const active    = bounties.filter((b) => b.status === 'open' || b.status === 'in_review').length
+        const completed = bounties.filter((b) => b.status === 'completed').length
+        const locked    = bounties
+          .filter((b) => b.status === 'open' || b.status === 'in_review')
+          .reduce((sum, b) => sum + Number(b.reward), 0)
+          .toFixed(3)
+        const players   = new Set(bounties.map((b) => b.poster)).size
+
+        setStats([
+          { label: 'Active Bounties', value: String(active),   icon: <FiTrendingUp /> },
+          { label: 'tBNB Locked',     value: locked, unit: 'tBNB', icon: <FiShield /> },
+          { label: 'Players',         value: String(players),  icon: <FiUsers /> },
+          { label: 'Completed',       value: String(completed), icon: <FiTrendingUp /> },
+        ])
+      })
+      .catch(() => {}) // silently fail — stats are non-critical
+  }, [])
 
   return (
     <Section>
@@ -23,7 +39,7 @@ const Hero = () => {
         <Headline>
           POST BOUNTIES.<br />
           <GreenText>PROVE SKILL.</GreenText><br />
-          EARN ETH.
+          EARN tBNB.
         </Headline>
         <SubHeadline>
           The tamper-proof gaming challenge platform. Lock rewards in a smart contract,
@@ -46,7 +62,7 @@ const Hero = () => {
         </CTARow>
 
         <StatsBar>
-          {STATS.map((s) => (
+          {(stats ?? []).map((s) => (
             <StatItem key={s.label}>
               <StatIcon>{s.icon}</StatIcon>
               <StatValue>

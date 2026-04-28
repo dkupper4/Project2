@@ -9,7 +9,7 @@ const FEATURES = [
     title: 'Trustless Rewards',
     color: '#22c55e',
     description:
-      'ETH rewards are locked in a smart contract the moment a bounty is posted. No central party holds the funds — the contract enforces the rules automatically.',
+      'tBNB rewards are locked in a smart contract the moment a bounty is posted. No central party holds the funds — the contract enforces the rules automatically.',
   },
   {
     icon: <FiGlobe size={28} />,

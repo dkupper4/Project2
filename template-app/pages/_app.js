@@ -61,7 +61,7 @@ export default function App({ Component, pageProps }) {
     <>
       <Head>
         <title>GameQuest — Decentralized Gaming Bounty Board</title>
-        <meta name="description" content="Post gaming challenges with ETH rewards locked in a smart contract. Prove your skill, earn crypto." />
+        <meta name="description" content="Post gaming challenges with tBNB rewards locked in a smart contract. Prove your skill, earn crypto." />
         <meta name="robots" content="index, follow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />

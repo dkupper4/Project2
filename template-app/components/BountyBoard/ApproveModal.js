@@ -41,7 +41,7 @@ const ApproveModal = ({ bounty, onClose, onApprove }) => {
           <CloseButton onClick={onClose}><FiX size={20} /></CloseButton>
         </ModalHeader>
 
-        <RewardRow>Reward: <RewardVal>{bounty.reward} ETH</RewardVal> — sent directly to winner on approval</RewardRow>
+        <RewardRow>Reward: <RewardVal>{bounty.reward} tBNB</RewardVal> — sent directly to winner on approval</RewardRow>
 
         {loading && <StatusMsg>Loading submissions from contract...</StatusMsg>}
         {error && <ErrorMsg>{error}</ErrorMsg>}

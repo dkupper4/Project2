@@ -58,7 +58,7 @@ const ProfileHeader = ({ stats }) => {
           <StatName>Submissions</StatName>
         </StatCard>
         <StatCard>
-          <StatVal $color="#f59e0b">{stats.totalEarned} <EthLabel>ETH</EthLabel></StatVal>
+          <StatVal $color="#f59e0b">{stats.totalEarned} <EthLabel>tBNB</EthLabel></StatVal>
           <StatName>Total Earned</StatName>
         </StatCard>
       </StatsGrid>
