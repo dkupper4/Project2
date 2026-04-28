@@ -1,7 +1,3 @@
-// Contract interaction layer — all ethers.js calls live here, pages import from this file
-// Replace CONTRACT_ADDRESS in contractConfig.js and drop the ABI into contracts/GameQuestABI.json
-// after deploying from Remix, then uncomment each function body.
-
 import { ethers } from 'ethers'
 import { CONTRACT_ADDRESS, BNB_TESTCHAIN } from './contractConfig'
 import ABI from './contracts/GameQuestABI.json'

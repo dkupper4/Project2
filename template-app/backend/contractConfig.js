@@ -1,6 +1,3 @@
-// Paste your deployed contract address here after deploying from Remix
-// ABI goes in contracts/GameQuestABI.json — copy it from the Remix "ABI" button after compiling
-
 export const CONTRACT_ADDRESS = '0xD6C99B12d8B01288eDe28E8255C256e85a015814'
 
 export const BNB_TESTCHAIN = {
