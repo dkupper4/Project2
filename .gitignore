@@ -2,3 +2,4 @@
 template-app/node_modules/
 template-app/.next/
 template-app/.env*.local
+template-app/backend/contracts/GameQuest.sol
